@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#14532d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mutabaah IA">
+  <meta name="description" content="Sistem Pelaporan & Pemantauan Mutabaah Ibadah & Adab SDIT Ihsanul Amal">
+  <title>Daily Report: Mutabaah Ibadah &amp; Adab | SDIT Ihsanul Amal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --islamic-green-dark: #14532d;
+      --islamic-green: #15803d;
+      --islamic-orange: #ea580c;
+    }
+    * {
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    body {
+      background-color: #f4f8f5;
+      color: #111827;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .islamic-pattern {
+      background-color: #14532d;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(251, 146, 60, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(74, 222, 128, 0.16) 0%, transparent 45%),
+        linear-gradient(135deg, #14532d 0%, #166534 55%, #15803d 100%);
+    }
+    .btn-primary-green {
+      background: linear-gradient(135deg, #16a34a 0%, #14532d 100%);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .btn-primary-green:active { transform: scale(0.97); }
+    .btn-primary-orange {
+      background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .btn-primary-orange:active { transform: scale(0.97); }
+    .custom-scroll::-webkit-scrollbar { height: 8px; width: 8px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fade-in { animation: fadeIn 0.25s ease-out; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- HEADER UTAMA -->
+  <header class="islamic-pattern text-white pt-4 pb-10 px-4 rounded-b-3xl shadow-lg">
+    <div class="max-w-4xl mx-auto">
+      <!-- Area Atas -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-white/15">
+        <button type="button" onclick="showView('viewPanduan')"
+          class="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 active:scale-95 text-white border border-white/25 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold transition shadow-sm">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5 text-orange-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="12" rx="2" />
+            <path d="M8 20h8M12 16v4M12 7v5M9.5 9.5L12 12l2.5-2.5" />
+          </svg>
+          <span>Panduan Pasang (Android/iOS/PC)</span>
+        </button>
+        <button type="button" onclick="showView('viewAdminLogin')"
+          class="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 active:scale-95 text-white border border-orange-300/40 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold transition shadow-sm">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5 text-white shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3l7 3v6c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V6l7-3z" />
+            <circle cx="12" cy="11" r="1.5" />
+            <path d="M12 12.5V15" />
+          </svg>
+          <span>Halaman Admin</span>
+        </button>
+      </div>
+
+      <div class="text-center">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white/15 border border-white/25 shadow-md mb-3">
+          <svg class="w-9 h-9 text-amber-200" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 4l3.5 7.1 7.8 1.1-5.6 5.5 1.3 7.8L18 21.8l-7 3.7 1.3-7.8-5.6-5.5 7.8-1.1L18 4z" fill="currentColor" fill-opacity="0.22" />
+            <path d="M11 29h14M14 32h8" />
+          </svg>
+        </div>
+        <div class="block mb-2">
+          <span class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/20 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide">
+            SDIT IHSANUL AMAL &bull; PERIODE JANUARI–JUNI 2027
+          </span>
+        </div>
+        <h1 class="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight leading-snug">
+          Daily Report: Mutabaah Ibadah &amp; Adab
+        </h1>
+        <p class="text-sm sm:text-base text-green-100 font-medium mt-1">
+          Sistem Pelaporan &amp; Pemantauan Mutabaah 24 Wali Kelas
+        </p>
+
+        <!-- Jam Real-time WITA -->
+        <div class="mt-4 inline-flex flex-wrap items-center justify-center gap-2 bg-black/25 border border-white/15 px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold">
+          <span class="w-2.5 h-2.5 rounded-full bg-orange-400 animate-pulse"></span>
+          <span id="liveWitaClock">Memuat waktu WITA...</span>
+          <span id="simModeBadge" class="hidden bg-orange-500 text-white text-[11px] px-2 py-0.5 rounded-full font-bold">
+            SIMULASI AKTIF
+          </span>
+          <span id="syncStatusBadge" class="bg-white/15 text-green-100 text-[11px] px-2.5 py-0.5 rounded-full font-semibold">
+            Sinkron: Siap
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- KONTEN UTAMA -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-3 sm:px-5 -mt-5 pb-12">
+    <!-- Banner Notifikasi Global -->
+    <div id="globalMessageBox" class="hidden mb-4 p-4 rounded-2xl border text-sm font-medium shadow-sm animate-fade-in flex items-center justify-between gap-2">
+      <span id="globalMessageText"></span>
+      <button type="button" onclick="hideGlobalMessage()" class="text-lg font-bold leading-none opacity-60 hover:opacity-100">&times;</button>
+    </div>
+
+    <!-- ==================== HALAMAN BERANDA ==================== -->
+    <section id="viewHome" class="space-y-4 animate-fade-in">
+      <!-- Ringkasan Persentase Pelaporan Beranda -->
+      <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-md border border-green-900/10">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-orange-600">Ringkasan Real-Time</span>
+            <h2 class="text-base sm:text-lg font-extrabold text-green-950">
+              Persentase Pelaporan Bulan Terpilih
+            </h2>
+          </div>
+          <span id="homeOverallPctBadge" class="text-sm sm:text-base font-extrabold px-3.5 py-1.5 rounded-2xl bg-green-100 text-green-950 border border-green-200">
+            0%
+          </span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+          <div class="rounded-2xl border border-green-200/80 bg-green-50/50 p-3">
+            <div class="text-[11px] font-bold text-green-900">Daily Kebaikan</div>
+            <div id="homeStatDK" class="text-lg sm:text-xl font-extrabold text-green-950 mt-0.5">0%</div>
+            <div id="homeStatDKDetail" class="text-[11px] text-gray-500 mt-0.5">0 / 0 kewajiban</div>
+          </div>
+          <div class="rounded-2xl border border-orange-200/80 bg-orange-50/50 p-3">
+            <div class="text-[11px] font-bold text-orange-900">Zuhur</div>
+            <div id="homeStatZuhur" class="text-lg sm:text-xl font-extrabold text-orange-950 mt-0.5">0%</div>
+            <div id="homeStatZuhurDetail" class="text-[11px] text-gray-500 mt-0.5">0 / 0 kewajiban</div>
+          </div>
+          <div class="rounded-2xl border border-orange-200/80 bg-orange-50/50 p-3">
+            <div class="text-[11px] font-bold text-orange-900">Asar</div>
+            <div id="homeStatAsar" class="text-lg sm:text-xl font-extrabold text-orange-950 mt-0.5">0%</div>
+            <div id="homeStatAsarDetail" class="text-[11px] text-gray-500 mt-0.5">0 / 0 kewajiban</div>
+          </div>
+          <div class="rounded-2xl border border-green-200/80 bg-green-50/50 p-3">
+            <div class="text-[11px] font-bold text-green-900">Magrib</div>
+            <div id="homeStatMagrib" class="text-lg sm:text-xl font-extrabold text-green-950 mt-0.5">0%</div>
+            <div id="homeStatMagribDetail" class="text-[11px] text-gray-500 mt-0.5">0 / 0 kewajiban</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pilihan Kategori Laporan -->
+      <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-md border border-green-900/10">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="text-sm sm:text-base font-bold text-green-900">
+            Pilih Kategori Laporan Harian
+          </h2>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="syncFromServer(true)"
+              class="inline-flex items-center gap-1 rounded-xl border border-green-200 bg-green-50 hover:bg-green-100 px-2.5 py-1 text-xs font-bold text-green-900 transition">
+              <span id="syncSpinner">&#8635;</span>
+              <span>Sinkronkan</span>
+            </button>
+            <label for="homeMonthSelect" class="text-[11px] sm:text-xs font-bold text-gray-600">
+              Rekap Bulan:
+            </label>
+            <select id="homeMonthSelect" onchange="renderHome()"
+              class="rounded-xl border border-green-200 bg-green-50/60 px-2.5 py-1 text-xs font-bold text-green-950 focus:outline-none focus:border-green-700">
+            </select>
+            <span class="text-[11px] sm:text-xs font-semibold text-orange-700 bg-orange-100 px-2.5 py-1 rounded-full">
+              24 Wali Kelas
+            </span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+          <!-- 1. Laporan Daily Kebaikan -->
+          <button type="button" onclick="openReportForm('Daily Kebaikan')"
+            class="btn-primary-green text-white rounded-2xl p-5 sm:p-6 text-left shadow-md hover:shadow-lg focus:outline-none focus:ring-4 focus:ring-green-300">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="text-lg sm:text-xl font-extrabold leading-tight block">Laporan Daily Kebaikan</span>
+                <span id="badgeDK" class="inline-block mt-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/20 text-white border border-white/25">
+                  Memeriksa status...
+                </span>
+              </div>
+              <span class="bg-white/15 border border-white/25 w-12 h-12 rounded-2xl flex items-center justify-center shrink-0">
+                <svg class="w-7 h-7 text-amber-200" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 23.5s-8.5-5.3-8.5-11.8A4.8 4.8 0 0 1 14 8.6a4.8 4.8 0 0 1 8.5 3.1c0 6.5-8.5 11.8-8.5 11.8z" fill="currentColor" fill-opacity="0.22" />
+                  <path d="M14 11.2l1.1 2.2 2.4.3-1.7 1.7.4 2.4-2.2-1.2-2.2 1.2.4-2.4-1.7-1.7 2.4-.3L14 11.2z" fill="#fde68a" stroke="none" />
+                </svg>
+              </span>
+            </div>
+            <p id="homeSchedDK" class="text-xs sm:text-sm text-green-100 mt-2.5 font-medium">
+              Jadwal: 08.00–10.30 WITA &bull; Senin–Jumat
+            </p>
+          </button>
+
+          <!-- 2. Laporan Zuhur -->
+          <button type="button" onclick="openReportForm('Zuhur')"
+            class="btn-primary-orange text-white rounded-2xl p-5 sm:p-6 text-left shadow-md hover:shadow-lg focus:outline-none focus:ring-4 focus:ring-orange-300">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="text-lg sm:text-xl font-extrabold leading-tight block">Laporan Zuhur</span>
+                <span id="badgeZuhur" class="inline-block mt-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/20 text-white border border-white/25">
+                  Memeriksa status...
+                </span>
+              </div>
+              <span class="bg-white/15 border border-white/25 w-12 h-12 rounded-2xl flex items-center justify-center shrink-0">
+                <svg class="w-7 h-7 text-yellow-200" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+                  <circle cx="14" cy="14" r="5.5" fill="currentColor" fill-opacity="0.3" />
+                  <path d="M14 3v3M14 22v3M3 14h3M22 14h3M6.2 6.2l2.1 2.1M19.7 19.7l2.1 2.1M21.8 6.2l-2.1 2.1M8.3 19.7l-2.1 2.1" />
+                </svg>
+              </span>
+            </div>
+            <p id="homeSchedZuhur" class="text-xs sm:text-sm text-orange-100 mt-2.5 font-medium">
+              Jadwal: 11.45–12.30 WITA &bull; Sesuai Jenjang
+            </p>
+          </button>
+
+          <!-- 3. Laporan Asar -->
+          <button type="button" onclick="openReportForm('Asar')"
+            class="btn-primary-orange text-white rounded-2xl p-5 sm:p-6 text-left shadow-md hover:shadow-lg focus:outline-none focus:ring-4 focus:ring-orange-300">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="text-lg sm:text-xl font-extrabold leading-tight block">Laporan Asar</span>
+                <span id="badgeAsar" class="inline-block mt-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/20 text-white border border-white/25">
+                  Memeriksa status...
+                </span>
+              </div>
+              <span class="bg-white/15 border border-white/25 w-12 h-12 rounded-2xl flex items-center justify-center shrink-0">
+                <svg class="w-7 h-7 text-amber-100" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M8.5 18a5.5 5.5 0 0 1 11 0" fill="currentColor" fill-opacity="0.28" />
+                  <path d="M14 5.5v3M6.5 9.5l2 2M21.5 9.5l-2 2M4 18h20M7.5 22h13" />
+                </svg>
+              </span>
+            </div>
+            <p id="homeSchedAsar" class="text-xs sm:text-sm text-orange-100 mt-2.5 font-medium">
+              Jadwal: 15.00–16.00 WITA &bull; Sesuai Jenjang
+            </p>
+          </button>
+
+          <!-- 4. Laporan Magrib -->
+          <button type="button" onclick="openReportForm('Magrib')"
+            class="btn-primary-green text-white rounded-2xl p-5 sm:p-6 text-left shadow-md hover:shadow-lg focus:outline-none focus:ring-4 focus:ring-green-300">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="text-lg sm:text-xl font-extrabold leading-tight block">Laporan Magrib</span>
+                <span id="badgeMagrib" class="inline-block mt-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/20 text-white border border-white/25">
+                  Memeriksa status...
+                </span>
+              </div>
+              <span class="bg-white/15 border border-white/25 w-12 h-12 rounded-2xl flex items-center justify-center shrink-0">
+                <svg class="w-7 h-7 text-amber-200" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20.5 17.8A8 8 0 0 1 10.2 7.5a8 8 0 1 0 10.3 10.3z" fill="currentColor" fill-opacity="0.28" />
+                  <path d="M19.5 6.5l.6 1.3 1.3.6-1.3.6-.6 1.3-.6-1.3-1.3-.6 1.3-.6.6-1.3z" fill="#fde68a" stroke="none" />
+                  <path d="M4 21.5h20" />
+                </svg>
+              </span>
+            </div>
+            <p id="homeSchedMagrib" class="text-xs sm:text-sm text-green-100 mt-2.5 font-medium">
+              Jadwal: 17.50–18.50 WITA &bull; Setiap Hari
+            </p>
+          </button>
+        </div>
+      </div>
+
+      <!-- Peringkat Wali Kelas Teladan 100% -->
+      <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-md border border-orange-500/20">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded-xl bg-orange-100 text-orange-700 flex items-center justify-center font-extrabold text-base">
+              &#127942;
+            </span>
+            <h2 class="text-base sm:text-lg font-extrabold text-green-950">
+              Peringkat Wali Kelas Teladan Pelaporan 100%
+            </h2>
+          </div>
+          <span id="homeMonthBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-green-100 text-green-900">
+            Bulan Berjalan
+          </span>
+        </div>
+        <p id="homeMonthSubtitle" class="text-xs sm:text-sm text-gray-500 mb-3">
+          Menghitung capaian persentase bulanan secara otomatis.
+        </p>
+        <div id="teladan100Container" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- Rekap Persentase 24 Kelas di Beranda -->
+      <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-md border border-green-900/10">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-green-950">
+              Persentase Pelaporan 24 Kelas
+            </h2>
+            <p class="text-xs text-gray-500 mt-0.5">
+              Pantauan capaian per kelas dan wali kelas pada bulan terpilih.
+            </p>
+          </div>
+          <span id="homeRecapCountBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-gray-100 text-gray-700">
+            24 Kelas
+          </span>
+        </div>
+        <div class="custom-scroll overflow-x-auto border border-gray-200 rounded-2xl max-h-[380px]">
+          <table class="w-full text-left border-collapse text-xs min-w-[680px]">
+            <thead>
+              <tr class="bg-green-900 text-white">
+                <th class="p-2.5 sticky top-0">Rank</th>
+                <th class="p-2.5 sticky top-0">Kelas</th>
+                <th class="p-2.5 sticky top-0">Wali Kelas</th>
+                <th class="p-2.5 sticky top-0">DK</th>
+                <th class="p-2.5 sticky top-0">Zuhur</th>
+                <th class="p-2.5 sticky top-0">Asar</th>
+                <th class="p-2.5 sticky top-0">Magrib</th>
+                <th class="p-2.5 sticky top-0">Terpenuhi</th>
+                <th class="p-2.5 sticky top-0">Persentase</th>
+              </tr>
+            </thead>
+            <tbody id="homeRecapTbody" class="divide-y divide-gray-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FORMULIR PELAPORAN ==================== -->
+    <section id="viewForm" class="hidden bg-white rounded-3xl p-5 sm:p-7 shadow-md border border-green-900/10 animate-fade-in">
+      <button type="button" onclick="showView('viewHome')"
+        class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-green-800 bg-green-50 hover:bg-green-100 px-3.5 py-2 rounded-xl mb-4">
+        &larr; Kembali ke Beranda
+      </button>
+      <div class="border-b border-gray-100 pb-3 mb-5">
+        <span class="text-xs font-bold uppercase tracking-wider text-orange-600">Formulir Mutabaah Harian</span>
+        <h2 id="formCategoryTitle" class="text-xl sm:text-2xl font-extrabold text-green-950 mt-0.5">
+          Laporan
+        </h2>
+        <p id="formScheduleInfo" class="text-xs sm:text-sm text-gray-500 mt-1"></p>
+      </div>
+      <form id="mutabaahForm" onsubmit="handleReportSubmit(event)" class="space-y-4">
+        <div>
+          <label for="formClassSelect" class="block text-sm font-bold text-gray-800 mb-1.5">
+            Pilihan Kelas &amp; Wali Kelas
+          </label>
+          <select id="formClassSelect" required
+            class="w-full rounded-xl border-2 border-gray-200 focus:border-green-700 focus:outline-none p-3.5 text-sm sm:text-base font-medium bg-white">
+          </select>
+        </div>
+        <div>
+          <label for="formStatusSelect" class="block text-sm font-bold text-gray-800 mb-1.5">
+            Status Laporan
+          </label>
+          <select id="formStatusSelect" required
+            class="w-full rounded-xl border-2 border-gray-200 focus:border-green-700 focus:outline-none p-3.5 text-sm sm:text-base font-medium bg-white">
+            <option value="Tersampaikan">Tersampaikan</option>
+          </select>
+        </div>
+
+        <!-- Catatan Waktu Khusus -->
+        <div class="p-4 rounded-2xl border-2 border-dashed border-orange-300 bg-orange-50/50 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="formSpecialTimeNote" class="text-sm font-bold text-orange-950 flex items-center gap-2">
+              <span>Catatan Waktu Khusus</span>
+              <span class="text-[11px] font-bold bg-orange-200 text-orange-900 px-2 py-0.5 rounded-full">
+                Opsional
+              </span>
+            </label>
+            <span id="specialConditionHint" class="text-[11px] font-semibold text-orange-800">
+              Diisi bila ada pulang cepat / jadwal khusus
+            </span>
+          </div>
+          <input type="text" id="formSpecialTimeNote" maxlength="160"
+            placeholder="Isi manual bila ada kondisi tertentu, misal: Pulang cepat 14.30 WITA..."
+            class="w-full rounded-xl border-2 border-orange-200 focus:border-orange-500 focus:outline-none p-3 text-sm font-medium bg-white text-gray-900">
+        </div>
+
+        <div class="p-3 rounded-xl bg-green-50 border border-green-200 text-xs sm:text-sm text-green-900 font-medium flex flex-wrap items-center justify-between gap-2">
+          <span>Waktu pencatatan otomatis (WITA):</span>
+          <strong id="formLiveTimestamp" class="font-mono">-</strong>
+        </div>
+        <button type="submit" id="btnSubmitReport"
+          class="w-full btn-primary-orange text-white font-extrabold py-4 rounded-2xl shadow-md hover:shadow-lg text-base">
+          Kirim / Simpan Laporan
+        </button>
+      </form>
+      <div id="formFeedback" class="mt-4"></div>
+    </section>
+
+    <!-- ==================== PANDUAN PASANG ==================== -->
+    <section id="viewPanduan" class="hidden bg-white rounded-3xl p-5 sm:p-7 shadow-md border border-green-900/10 space-y-5 animate-fade-in">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <button type="button" onclick="showView('viewHome')"
+          class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-green-800 bg-green-50 hover:bg-green-100 px-3.5 py-2 rounded-xl">
+          &larr; Kembali ke Beranda
+        </button>
+        <span class="text-xs font-bold bg-green-100 text-green-900 px-3 py-1 rounded-full">PWA / Web App</span>
+      </div>
+      <div>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-green-950">
+          Panduan Pasang di Desktop Android/iOS
+        </h2>
+        <p class="text-xs sm:text-sm text-gray-500 mt-1">
+          Pasang aplikasi web pada layar utama perangkat agar tampil bersih dan mudah diakses setiap hari.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="rounded-2xl border-2 border-green-200 bg-green-50/40 p-4">
+          <h3 class="text-base font-extrabold text-green-900 mb-2">Desktop (PC/Laptop)</h3>
+          <ol class="list-decimal list-inside space-y-2 text-xs sm:text-sm text-gray-700 font-medium">
+            <li>Buka alamat web melalui <strong>Google Chrome</strong> atau <strong>Microsoft Edge</strong>.</li>
+            <li>Klik ikon pemasangan di address bar atau menu <strong>titik tiga</strong>.</li>
+            <li>Pilih <strong>Instal Daily Report</strong> / <strong>Pasang Aplikasi</strong>.</li>
+          </ol>
+        </div>
+        <div class="rounded-2xl border-2 border-green-200 bg-green-50/40 p-4">
+          <h3 class="text-base font-extrabold text-green-900 mb-2">Android</h3>
+          <ol class="list-decimal list-inside space-y-2 text-xs sm:text-sm text-gray-700 font-medium">
+            <li>Buka alamat web melalui <strong>Google Chrome</strong>.</li>
+            <li>Tekan menu <strong>titik tiga</strong> di pojok kanan atas.</li>
+            <li>Pilih <strong>Install App</strong> atau <strong>Tambahkan ke Layar Utama</strong>.</li>
+          </ol>
+        </div>
+        <div class="rounded-2xl border-2 border-orange-200 bg-orange-50/40 p-4">
+          <h3 class="text-base font-extrabold text-orange-800 mb-2">iOS (iPhone/iPad)</h3>
+          <ol class="list-decimal list-inside space-y-2 text-xs sm:text-sm text-gray-700 font-medium">
+            <li>Buka alamat web melalui <strong>Safari</strong>.</li>
+            <li>Tekan tombol <strong>Share</strong> (kotak panah ke atas).</li>
+            <li>Pilih <strong>Add to Home Screen</strong> lalu tekan <strong>Add</strong>.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LOGIN ADMIN ==================== -->
+    <section id="viewAdminLogin" class="hidden bg-white rounded-3xl p-5 sm:p-7 shadow-md border border-green-900/10 max-w-md mx-auto animate-fade-in">
+      <button type="button" onclick="showView('viewHome')"
+        class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-green-800 bg-green-50 hover:bg-green-100 px-3.5 py-2 rounded-xl mb-4">
+        &larr; Kembali ke Beranda
+      </button>
+      <h2 class="text-xl font-extrabold text-green-950 mb-1">Akses Khusus Admin</h2>
+      <p class="text-xs sm:text-sm text-gray-500 mb-4">
+        Masukkan PIN admin untuk mengelola data, jadwal, dan rekapitulasi.
+      </p>
+      <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+        <div>
+          <label for="adminPinInput" class="block text-sm font-bold text-gray-800 mb-1.5">PIN Admin</label>
+          <input type="password" id="adminPinInput" inputmode="numeric" autocomplete="off" required
+            class="w-full rounded-xl border-2 border-gray-200 focus:border-green-700 focus:outline-none p-3.5 text-base tracking-widest">
+        </div>
+        <button type="submit" class="w-full btn-primary-green text-white font-bold py-3.5 rounded-2xl shadow-md">
+          Masuk Dashboard Admin
+        </button>
+      </form>
+      <div id="adminLoginFeedback" class="mt-3"></div>
+    </section>
+
+    <!-- ==================== DASHBOARD ADMIN ==================== -->
+    <section id="viewAdminDashboard" class="hidden space-y-4 animate-fade-in">
+      <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-md border border-green-900/10">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-gray-100">
+          <div>
+            <span class="text-xs font-bold uppercase text-orange-600">Panel Pengelola</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-green-950">Dashboard Admin</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="syncFromServer(true)"
+              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-green-50 text-green-900 border border-green-200 hover:bg-green-100">
+              &#8635; Sinkron Spreadsheet
+            </button>
+            <button type="button" onclick="logoutAdmin()"
+              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gray-100 text-gray-700 hover:bg-gray-200">
+              Keluar
+            </button>
+          </div>
+        </div>
+
+        <!-- Ringkasan Persentase Pelaporan Admin -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4">
+          <div class="rounded-2xl border border-green-200 bg-green-50/60 p-3">
+            <div class="text-[11px] font-bold text-green-900">Persentase Total</div>
+            <div id="adminSummaryTotalPct" class="text-lg sm:text-xl font-extrabold text-green-950 mt-0.5">0%</div>
+            <div id="adminSummaryFulfilled" class="text-[11px] text-gray-600 mt-0.5">0 / 0 terpenuhi</div>
+          </div>
+          <div class="rounded-2xl border border-orange-200 bg-orange-50/60 p-3">
+            <div class="text-[11px] font-bold text-orange-900">Teladan 100%</div>
+            <div id="adminSummaryHundredCount" class="text-lg sm:text-xl font-extrabold text-orange-950 mt-0.5">0 Kelas</div>
+            <div class="text-[11px] text-gray-600 mt-0.5">Dari 24 wali kelas</div>
+          </div>
+          <div class="rounded-2xl border border-red-200 bg-red-50/60 p-3">
+            <div class="text-[11px] font-bold text-red-900">Belum Terpenuhi</div>
+            <div id="adminSummaryMissingCount" class="text-lg sm:text-xl font-extrabold text-red-800 mt-0.5">0</div>
+            <div class="text-[11px] text-gray-600 mt-0.5">Akumulasi bulan ini</div>
+          </div>
+          <div class="rounded-2xl border border-amber-200 bg-amber-50/60 p-3">
+            <div class="text-[11px] font-bold text-amber-950">Catatan Khusus</div>
+            <div id="adminSummaryNotesCount" class="text-lg sm:text-xl font-extrabold text-amber-950 mt-0.5">0</div>
+            <div class="text-[11px] text-gray-600 mt-0.5">Bulan terpilih</div>
+          </div>
+        </div>
+
+        <div class="mt-4 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+          <div class="flex-1">
+            <label for="adminMonthSelect" class="block text-xs font-bold text-gray-600 mb-1">
+              Periode Bulan (Dihitung Terpisah Per Bulan)
+            </label>
+            <select id="adminMonthSelect" onchange="renderAdmin()"
+              class="w-full rounded-xl border-2 border-green-200 focus:border-green-700 focus:outline-none p-2.5 text-sm font-bold text-green-950 bg-green-50/40">
+            </select>
+          </div>
+          <div class="sm:pt-5">
+            <button type="button" onclick="exportAdminCsv()"
+              class="w-full sm:w-auto btn-primary-orange text-white font-bold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-sm">
+              &#128229; Unduh Rekap Excel (CSV)
+            </button>
+          </div>
+        </div>
+
+        <!-- Tab Navigasi Admin -->
+        <div class="flex flex-wrap gap-2 mt-4 pt-3 border-t border-gray-100">
+          <button type="button" id="tabBtnRekap" onclick="switchAdminTab('rekap')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-green-800 text-white">Rekap &amp; Persentase</button>
+          <button type="button" id="tabBtnBelum" onclick="switchAdminTab('belum')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gray-100 text-gray-700 hover:bg-gray-200">Belum Melapor Hari Ini</button>
+          <button type="button" id="tabBtnJadwal" onclick="switchAdminTab('jadwal')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gray-100 text-gray-700 hover:bg-gray-200">Jadwal &amp; Pengecualian</button>
+          <button type="button" id="tabBtnKoreksi" onclick="switchAdminTab('koreksi')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gray-100 text-gray-700 hover:bg-gray-200">Edit / Input Laporan</button>
+          <button type="button" id="tabBtnSpreadsheet" onclick="switchAdminTab('spreadsheet')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gray-100 text-gray-700 hover:bg-gray-200">Spreadsheet &amp; Simulasi</button>
+        </div>
+
+        <!-- TAB 1: REKAP -->
+        <div id="adminTabRekap" class="mt-4">
+          <p id="adminRekapSummary" class="text-xs sm:text-sm text-gray-600 mb-3 font-medium"></p>
+          <div class="mb-4 p-3.5 rounded-2xl bg-orange-50 border border-orange-200">
+            <h3 class="text-xs sm:text-sm font-extrabold text-orange-800 mb-2">Capaian 100% Pada Bulan Terpilih</h3>
+            <div id="adminHundredChips" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <div class="mb-4 p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h3 class="text-xs sm:text-sm font-extrabold text-amber-950">Catatan Waktu Khusus Bulan Terpilih</h3>
+              <span id="adminSpecialNoteCount" class="text-[11px] font-bold bg-amber-200 text-amber-950 px-2.5 py-0.5 rounded-full">0 Catatan</span>
+            </div>
+            <div id="adminSpecialNotesList" class="space-y-1.5 text-xs"></div>
+          </div>
+          <div class="custom-scroll overflow-x-auto border border-gray-200 rounded-2xl max-h-[460px]">
+            <table class="w-full text-left border-collapse text-xs min-w-[880px]">
+              <thead>
+                <tr class="bg-green-900 text-white">
+                  <th class="p-2.5 sticky top-0">Rank</th>
+                  <th class="p-2.5 sticky top-0">Kelas</th>
+                  <th class="p-2.5 sticky top-0">Wali Kelas</th>
+                  <th class="p-2.5 sticky top-0">Daily Kebaikan</th>
+                  <th class="p-2.5 sticky top-0">Zuhur</th>
+                  <th class="p-2.5 sticky top-0">Asar</th>
+                  <th class="p-2.5 sticky top-0">Magrib</th>
+                  <th class="p-2.5 sticky top-0">Wajib</th>
+                  <th class="p-2.5 sticky top-0">Terpenuhi</th>
+                  <th class="p-2.5 sticky top-0">Belum</th>
+                  <th class="p-2.5 sticky top-0">Persentase</th>
+                  <th class="p-2.5 sticky top-0">Catatan Waktu Khusus</th>
+                </tr>
+              </thead>
+              <tbody id="adminRekapTbody" class="divide-y divide-gray-100"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 2: BELUM -->
+        <div id="adminTabBelum" class="hidden mt-4 space-y-3">
+          <p id="belumTodaySubtitle" class="text-xs sm:text-sm text-gray-600"></p>
+          <div id="belumTodayList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <!-- TAB 3: JADWAL -->
+        <div id="adminTabJadwal" class="hidden mt-4 space-y-6">
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold text-green-950 mb-2">Ubah Jam Pelaporan (WITA)</h3>
+            <div id="adminScheduleGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            <button type="button" onclick="saveAdminSchedules()" class="mt-3 btn-primary-green text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl">Simpan Perubahan Jadwal</button>
+            <div id="adminScheduleMsg" class="mt-2"></div>
+          </div>
+
+          <div class="pt-4 border-t border-gray-100">
+            <h3 class="text-sm sm:text-base font-extrabold text-green-950 mb-1">Pengaturan Waktu Khusus (Pulang Cepat)</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-2">
+              <input type="date" id="specialTimeDateInput" class="w-full rounded-xl border border-gray-300 p-2.5 text-sm">
+              <select id="specialTimeCategoryInput" class="w-full rounded-xl border border-gray-300 p-2.5 text-sm bg-white">
+                <option value="ALL">Semua Kategori</option>
+                <option value="Daily Kebaikan">Daily Kebaikan</option>
+                <option value="Zuhur">Zuhur</option>
+                <option value="Asar">Asar</option>
+                <option value="Magrib">Magrib</option>
+              </select>
+              <input type="text" id="specialTimeLabelInput" placeholder="Contoh: Pulang cepat 14.30 WITA" class="w-full rounded-xl border border-gray-300 p-2.5 text-sm">
+            </div>
+            <button type="button" onclick="addSpecialTimeRule()" class="mt-3 px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs sm:text-sm">Simpan Pengaturan</button>
+            <div id="adminSpecialRuleList" class="mt-3 space-y-1.5 text-xs"></div>
+          </div>
+
+          <div class="pt-4 border-t border-gray-100">
+            <h3 class="text-sm sm:text-base font-extrabold text-green-950 mb-2">Tambah Hari Libur Sekolah</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input type="date" id="holidayDateInput" class="w-full rounded-xl border border-gray-300 p-2.5 text-sm">
+              <input type="text" id="holidayDescInput" placeholder="Contoh: Libur Nasional" class="w-full rounded-xl border border-gray-300 p-2.5 text-sm">
+            </div>
+            <button type="button" onclick="addAdminHoliday()" class="mt-3 px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs sm:text-sm">Simpan Hari Libur</button>
+            <div id="adminHolidayList" class="mt-3 space-y-1.5 text-xs"></div>
+          </div>
+
+          <div class="pt-4 border-t border-gray-100">
+            <h3 class="text-sm sm:text-base font-extrabold text-green-950 mb-2">Aturan Pengecualian Kewajiban</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+              <input type="date" id="excDateInput" class="w-full rounded-xl border border-gray-300 p-2 text-xs sm:text-sm">
+              <select id="excCategoryInput" class="w-full rounded-xl border border-gray-300 p-2 text-xs sm:text-sm bg-white">
+                <option value="ALL">Semua Kategori</option>
+                <option value="Daily Kebaikan">Daily Kebaikan</option>
+                <option value="Zuhur">Zuhur</option>
+                <option value="Asar">Asar</option>
+                <option value="Magrib">Magrib</option>
+              </select>
+              <select id="excTargetInput" class="w-full rounded-xl border border-gray-300 p-2 text-xs sm:text-sm bg-white"></select>
+              <select id="excObligatoryInput" class="w-full rounded-xl border border-gray-300 p-2 text-xs sm:text-sm bg-white">
+                <option value="NO">Tidak Wajib</option>
+                <option value="YES">Wajib Melapor</option>
+              </select>
+            </div>
+            <button type="button" onclick="addAdminException()" class="mt-3 px-4 py-2.5 rounded-xl bg-green-800 hover:bg-green-900 text-white font-bold text-xs sm:text-sm">Tambah Pengecualian</button>
+            <div id="adminExceptionList" class="mt-3 space-y-1.5 text-xs"></div>
+          </div>
+        </div>
+
+        <!-- TAB 4: KOREKSI -->
+        <div id="adminTabKoreksi" class="hidden mt-4 space-y-4">
+          <h3 class="text-sm sm:text-base font-extrabold text-green-950">Input atau Penyesuaian Laporan Harian</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <input type="date" id="korDateInput" class="w-full rounded-xl border border-gray-300 p-2.5 text-sm">
+            <select id="korCategoryInput" class="w-full rounded-xl border border-gray-300 p-2.5 text-sm bg-white">
+              <option value="Daily Kebaikan">Daily Kebaikan</option>
+              <option value="Zuhur">Zuhur</option>
+              <option value="Asar">Asar</option>
+              <option value="Magrib">Magrib</option>
+            </select>
+            <select id="korClassInput" class="w-full rounded-xl border border-gray-300 p-2.5 text-sm bg-white"></select>
+            <select id="korActionInput" class="w-full rounded-xl border border-gray-300 p-2.5 text-sm bg-white">
+              <option value="Tersampaikan">Set Status: Tersampaikan</option>
+              <option value="Hapus">Hapus Laporan</option>
+            </select>
+            <input type="text" id="korSpecialNoteInput" placeholder="Catatan Waktu Khusus (Opsional)" class="w-full rounded-xl border border-gray-300 p-2.5 text-sm">
+          </div>
+          <button type="button" onclick="saveAdminCorrection()" class="btn-primary-orange text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl">Terapkan Penyesuaian</button>
+          <div id="adminCorrectionMsg"></div>
+          <div class="pt-3 border-t border-gray-100">
+            <h4 class="text-xs sm:text-sm font-bold text-gray-800 mb-2">Riwayat Laporan Tersimpan</h4>
+            <div class="custom-scroll overflow-x-auto border border-gray-200 rounded-2xl max-h-64">
+              <table class="w-full text-left border-collapse text-xs min-w-[680px]">
+                <thead>
+                  <tr class="bg-gray-100 text-gray-800">
+                    <th class="p-2">Tanggal</th>
+                    <th class="p-2">Waktu WITA</th>
+                    <th class="p-2">Kategori</th>
+                    <th class="p-2">Kelas</th>
+                    <th class="p-2">Status</th>
+                    <th class="p-2">Catatan Waktu Khusus</th>
+                    <th class="p-2">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="adminHistoryTbody" class="divide-y divide-gray-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: SPREADSHEET & SIMULASI -->
+        <div id="adminTabSpreadsheet" class="hidden mt-4 space-y-5">
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold text-green-950 mb-1">Koneksi Google Spreadsheet (Google Apps Script)</h3>
+            <p class="text-xs text-gray-500">URL Web App Google Apps Script yang terhubung dengan spreadsheet pelaporan.</p>
+            <input type="url" id="gasEndpointInput" placeholder="https://script.google.com/macros/s/.../exec" class="w-full rounded-xl border border-gray-300 p-2.5 text-sm mt-2">
+            <div class="flex flex-wrap gap-2 mt-2">
+              <button type="button" onclick="saveGasEndpoint()" class="btn-primary-green text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl">Simpan URL Spreadsheet</button>
+              <button type="button" onclick="syncFromServer(true)" class="px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs sm:text-sm">Uji Tarik Data Sekarang</button>
+            </div>
+            <div id="gasEndpointMsg" class="mt-2"></div>
+          </div>
+          <div class="pt-4 border-t border-gray-100">
+            <h3 class="text-sm sm:text-base font-extrabold text-orange-800 mb-1">Mode Uji Coba / Simulasi Waktu WITA</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
+              <input type="date" id="simDateInput" min="2027-01-01" max="2027-06-30" class="w-full rounded-xl border border-gray-300 p-2.5 text-sm">
+              <input type="time" id="simTimeInput" class="w-full rounded-xl border border-gray-300 p-2.5 text-sm">
+            </div>
+            <div class="flex flex-wrap gap-2 mt-3">
+              <button type="button" onclick="enableSimulation()" class="px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs sm:text-sm">Aktifkan Simulasi</button>
+              <button type="button" onclick="disableSimulation()" class="px-4 py-2.5 rounded-xl bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold text-xs sm:text-sm">Kembali ke Real-Time</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const TIMEZONE = 'Asia/Makassar';
+    const STORAGE_KEY = 'sdit_ihsanul_amal_mutabaah_2027_v6';
+    const ADMIN_PIN = '531642';
+    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwptjXOjenD1TzKC0BKUT7OLfM5oWNCF4PvnzXkjHiq4Ud5EwGxy8NF6ZmnjC6dx84Lpg/exec';
+
+    const MONTHS_2027 = [
+      { key: '2027-01', label: 'Januari 2027', year: 2027, monthIndex: 0 },
+      { key: '2027-02', label: 'Februari 2027', year: 2027, monthIndex: 1 },
+      { key: '2027-03', label: 'Maret 2027', year: 2027, monthIndex: 2 },
+      { key: '2027-04', label: 'April 2027', year: 2027, monthIndex: 3 },
+      { key: '2027-05', label: 'Mei 2027', year: 2027, monthIndex: 4 },
+      { key: '2027-06', label: 'Juni 2027', year: 2027, monthIndex: 5 }
+    ];
+
+    const CLASSES_24 = [
+      { code: '1A', name: 'Melayu', wali: 'Rina Yuliana, S.Pd', grade: 1 },
+      { code: '1B', name: 'Batak', wali: 'Irma, S.Pd.I.,Gr', grade: 1 },
+      { code: '1C', name: 'Nias', wali: "Maulidatus Sa'adah, S.Ag", grade: 1 },
+      { code: '1D', name: 'Minang', wali: 'Khairiah, S.Pd.,Gr', grade: 1 },
+      { code: '2A', name: 'Jawa', wali: 'Ahmad Ridhani, S.Pd', grade: 2 },
+      { code: '2B', name: 'Sunda', wali: 'Syahriati, S.Pd.I.,Gr', grade: 2 },
+      { code: '2C', name: 'Mentawai', wali: 'Muawanah, S.Pd.,Gr', grade: 2 },
+      { code: '2D', name: 'Aceh', wali: 'Tina, S.AP', grade: 2 },
+      { code: '3A', name: 'Alas', wali: 'Isnaniah, S.Pd', grade: 3 },
+      { code: '3B', name: 'Pakpak', wali: 'Mariatul Kiptiah, S.Pd.,Gr', grade: 3 },
+      { code: '3C', name: 'Gorontalo', wali: 'Mita Ramadhanty, S.Pd.,Gr', grade: 3 },
+      { code: '3D', name: 'Flores', wali: 'Nordiana, S.Pd.,Gr', grade: 3 },
+      { code: '4A', name: 'Dayak', wali: 'Ramadhan, S.Pd.I.,Gr', grade: 4 },
+      { code: '4B', name: 'Betawi', wali: 'Herlina, S.Pd.I.,Gr', grade: 4 },
+      { code: '4C', name: 'Baduy', wali: 'Apuah Nuansa, S.P', grade: 4 },
+      { code: '4D', name: 'Madura', wali: 'Lia Arisanti, S.Pd', grade: 4 },
+      { code: '5A', name: 'Tengger', wali: 'Sumiati, S.Pd.,Gr', grade: 5 },
+      { code: '5B', name: 'Toraja', wali: 'Nita Yusfa Sari, S.Pd', grade: 5 },
+      { code: '5C', name: 'Ternate', wali: 'Dahlia, S.AP', grade: 5 },
+      { code: '5D', name: 'Bugis', wali: 'Riadi, SH.,Gr', grade: 5 },
+      { code: '6A', name: 'Kutai', wali: 'Dinah, S.Pd.,Gr', grade: 6 },
+      { code: '6B', name: 'Paser', wali: 'Sahidah, S.Pd', grade: 6 },
+      { code: '6C', name: 'Banjar', wali: 'Siti Ruqiah, S.Pd', grade: 6 },
+      { code: '6D', name: 'Manggarai', wali: 'Ana Farida, S.Pd', grade: 6 }
+    ];
+
+    const DEFAULT_SCHEDULES = {
+      'Daily Kebaikan': { start: '08:00', end: '10:30' },
+      'Zuhur': { start: '11:45', end: '12:30' },
+      'Asar': { start: '15:00', end: '16:00' },
+      'Magrib': { start: '17:50', end: '18:50' }
+    };
+
+    let state = loadAppState();
+    let selectedCategory = '';
+    let isAdminAuthenticated = false;
+    let latestExportData = [];
+    let msgTimer = null;
+
+    function isReportFulfilled(status) {
+      const s = String(status || '').trim().toLowerCase();
+      return s === 'sudah' || s === 'tersampaikan';
+    }
+
+    function loadAppState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('sdit_ihsanul_amal_mutabaah_2027_v5');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const mergedSchedules = {
+            ...JSON.parse(JSON.stringify(DEFAULT_SCHEDULES)),
+            ...(parsed.schedules || {})
+          };
+          return {
+            reports: Array.isArray(parsed.reports) ? parsed.reports : [],
+            schedules: mergedSchedules,
+            holidays: Array.isArray(parsed.holidays) ? parsed.holidays : [],
+            exceptions: Array.isArray(parsed.exceptions) ? parsed.exceptions : [],
+            specialTimeRules: Array.isArray(parsed.specialTimeRules) ? parsed.specialTimeRules : [],
+            gasUrl: typeof parsed.gasUrl === 'string' && parsed.gasUrl.trim() ? parsed.gasUrl.trim() : DEFAULT_GAS_URL,
+            simulation: parsed.simulation || { active: false, date: '2027-01-04', time: '09:00' }
+          };
+        }
+      } catch (err) {}
+      return {
+        reports: [],
+        schedules: JSON.parse(JSON.stringify(DEFAULT_SCHEDULES)),
+        holidays: [],
+        exceptions: [],
+        specialTimeRules: [],
+        gasUrl: DEFAULT_GAS_URL,
+        simulation: { active: false, date: '2027-01-04', time: '09:00' }
+      };
+    }
+
+    function saveAppState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        showGlobalMessage('Penyimpanan lokal browser penuh.', 'error');
+      }
+    }
+
+    function showGlobalMessage(text, type = 'info') {
+      const box = document.getElementById('globalMessageBox');
+      const txt = document.getElementById('globalMessageText');
+      if (!box || !txt) return;
+      box.className = 'mb-4 p-4 rounded-2xl border text-sm font-medium shadow-sm animate-fade-in flex items-center justify-between gap-2 ';
+      box.className += type === 'error'
+        ? 'bg-red-50 border-red-200 text-red-800'
+        : 'bg-green-50 border-green-200 text-green-900';
+      txt.textContent = text;
+      box.classList.remove('hidden');
+      clearTimeout(msgTimer);
+      msgTimer = setTimeout(hideGlobalMessage, 5000);
+    }
+
+    function hideGlobalMessage() {
+      const box = document.getElementById('globalMessageBox');
+      if (box) box.classList.add('hidden');
+    }
+
+    function getActiveWitaTime() {
+      if (state.simulation && state.simulation.active && state.simulation.date && state.simulation.time) {
+        const dStr = state.simulation.date;
+        const tStr = state.simulation.time.slice(0, 5);
+        return { dateStr: dStr, monthStr: dStr.slice(0, 7), hm: tStr, fullTimestamp: `${dStr} ${tStr}:00 WITA`, displayText: `${dStr} • ${tStr} WITA` };
+      }
+      const now = new Date();
+      const formatter = new Intl.DateTimeFormat('en-CA', {
+        timeZone: TIMEZONE, year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+      });
+      const parts = Object.fromEntries(formatter.formatToParts(now).filter(p => p.type !== 'literal').map(p => [p.type, p.value]));
+      const dateStr = `${parts.year}-${parts.month}-${parts.day}`;
+      const humanDisplay = now.toLocaleString('id-ID', {
+        timeZone: TIMEZONE, weekday: 'long', day: '2-digit', month: 'long',
+        year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit'
+      });
+      return { dateStr, monthStr: `${parts.year}-${parts.month}`, hm: `${parts.hour}:${parts.minute}`, fullTimestamp: `${dateStr} ${parts.hour}:${parts.minute}:${parts.second} WITA`, displayText: `${humanDisplay} WITA` };
+    }
+
+    function findSpecialTimeRule(dateStr, category) {
+      const rules = Array.isArray(state.specialTimeRules) ? state.specialTimeRules : [];
+      for (let i = rules.length - 1; i >= 0; i--) {
+        const r = rules[i];
+        if (r.date === dateStr && (r.category === 'ALL' || r.category === category)) return r;
+      }
+      return null;
+    }
+
+    function getCategoryReminderBadge(category, wita) {
+      const sched = state.schedules[category] || DEFAULT_SCHEDULES[category];
+      const dt = new Date(`${wita.dateStr}T12:00:00+08:00`);
+      const day = dt.getDay();
+      const isHoliday = state.holidays.some(h => h.date === wita.dateStr);
+      const specialRule = findSpecialTimeRule(wita.dateStr, category);
+
+      if (category === 'Daily Kebaikan' && (day === 0 || day === 6 || isHoliday)) {
+        return { text: 'Hari Libur', className: 'inline-block mt-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-300 text-green-950 shadow-xs' };
+      }
+      if (wita.hm < sched.start) {
+        return { text: specialRule ? `Diluar Jam • ${specialRule.label}` : 'Diluar Jam', className: 'inline-block mt-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/90 text-gray-800 shadow-xs' };
+      }
+      if (wita.hm > sched.end) {
+        return { text: specialRule ? `Telah Berlalu • ${specialRule.label}` : 'Telah Berlalu', className: 'inline-block mt-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-red-100 text-red-800 border border-red-200 shadow-xs' };
+      }
+      return { text: specialRule ? `Aktif • ${specialRule.label}` : `Aktif (${sched.start}–${sched.end} WITA)`, className: 'inline-block mt-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-200 text-green-950 shadow-xs' };
+    }
+
+    function updateCategoryBadges(wita) {
+      const mapping = { 'Daily Kebaikan': 'badgeDK', 'Zuhur': 'badgeZuhur', 'Asar': 'badgeAsar', 'Magrib': 'badgeMagrib' };
+      Object.entries(mapping).forEach(([cat, elId]) => {
+        const el = document.getElementById(elId);
+        if (el) {
+          const badge = getCategoryReminderBadge(cat, wita);
+          el.textContent = badge.text;
+          el.className = badge.className;
+        }
+      });
+    }
+
+    function updateClockUI() {
+      const wita = getActiveWitaTime();
+      const clockEl = document.getElementById('liveWitaClock');
+      if (clockEl) clockEl.textContent = wita.displayText;
+      const badgeEl = document.getElementById('simModeBadge');
+      if (badgeEl) badgeEl.classList.toggle('hidden', !state.simulation.active);
+      const formTs = document.getElementById('formLiveTimestamp');
+      if (formTs) formTs.textContent = wita.fullTimestamp;
+      updateCategoryBadges(wita);
+    }
+
+    function showView(viewId) {
+      ['viewHome', 'viewForm', 'viewPanduan', 'viewAdminLogin', 'viewAdminDashboard'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('hidden', id !== viewId);
+      });
+      if (viewId === 'viewHome') renderHome();
+      if (viewId === 'viewAdminDashboard' && isAdminAuthenticated) renderAdmin();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function initMonthAndClassDropdowns() {
+      const homeMonthSelect = document.getElementById('homeMonthSelect');
+      const wita = getActiveWitaTime();
+      const defaultMonthKey = MONTHS_2027.some(m => m.key === wita.monthStr) ? wita.monthStr : '2027-01';
+      homeMonthSelect.innerHTML = MONTHS_2027.map(m => `<option value="${m.key}" ${m.key === defaultMonthKey ? 'selected' : ''}>${m.label}</option>`).join('');
+      const optionsHtml = CLASSES_24.map(c => `<option value="${c.code}">${c.code} ${c.name} — ${c.wali}</option>`).join('');
+      document.getElementById('formClassSelect').innerHTML = optionsHtml;
+      document.getElementById('korClassInput').innerHTML = optionsHtml;
+      document.getElementById('excTargetInput').innerHTML = `
+        <option value="ALL">Semua Kelas (1A–6D)</option>
+        <option value="GRADE_1_3">Kelas 1–3</option>
+        <option value="GRADE_4_6">Kelas 4–6</option>
+        ${CLASSES_24.map(c => `<option value="${c.code}">Kelas ${c.code} ${c.name}</option>`).join('')}
+      `;
+    }
+
+    function isClassObligatory(dateStr, category, cls) {
+      for (let i = state.exceptions.length - 1; i >= 0; i--) {
+        const ex = state.exceptions[i];
+        if (ex.date === dateStr && (ex.category === 'ALL' || ex.category === category)) {
+          const matchesTarget = ex.target === 'ALL' || ex.target === cls.code || (ex.target === 'GRADE_1_3' && cls.grade <= 3) || (ex.target === 'GRADE_4_6' && cls.grade >= 4);
+          if (matchesTarget) return ex.obligatory === 'YES';
+        }
+      }
+      const dt = new Date(`${dateStr}T12:00:00+08:00`);
+      const day = dt.getDay();
+      const isHoliday = state.holidays.some(h => h.date === dateStr);
+      if (category === 'Daily Kebaikan') return !(day === 0 || day === 6 || isHoliday);
+      if (category === 'Magrib') return true;
+      if (category === 'Zuhur') { if (day >= 1 && day <= 4) return false; if (day === 5) return cls.grade <= 3; return true; }
+      if (category === 'Asar') { if (day >= 1 && day <= 5) return cls.grade <= 3; return true; }
+      return false;
+    }
+
+    function calculateMonthlyRecap(monthKey) {
+      const mInfo = MONTHS_2027.find(m => m.key === monthKey) || MONTHS_2027[0];
+      const daysInMonth = new Date(mInfo.year, mInfo.monthIndex + 1, 0).getDate();
+      const wita = getActiveWitaTime();
+      let maxDayToCount = daysInMonth;
+      if (mInfo.key === wita.monthStr) maxDayToCount = Math.min(daysInMonth, Number(wita.dateStr.slice(8, 10)));
+      else if (mInfo.key > wita.monthStr) maxDayToCount = 0;
+
+      const doneLookup = {};
+      const notesByClass = {};
+      state.reports.forEach(r => {
+        if (r.month === mInfo.key && isReportFulfilled(r.status)) {
+          doneLookup[`${r.date}|${r.category}|${r.code}`] = true;
+        }
+        if (r.month === mInfo.key && r.specialTimeNote && String(r.specialTimeNote).trim()) {
+          if (!notesByClass[r.code]) notesByClass[r.code] = [];
+          notesByClass[r.code].push(`${r.date} (${r.category}): ${String(r.specialTimeNote).trim()}`);
+        }
+      });
+
+      const categories = ['Daily Kebaikan', 'Zuhur', 'Asar', 'Magrib'];
+      const globalCatTotals = {
+        'Daily Kebaikan': { obl: 0, done: 0 },
+        'Zuhur': { obl: 0, done: 0 },
+        'Asar': { obl: 0, done: 0 },
+        'Magrib': { obl: 0, done: 0 }
+      };
+      let grandObl = 0;
+      let grandDone = 0;
+
+      const rows = CLASSES_24.map(cls => {
+        const catStats = { 'Daily Kebaikan': { obl: 0, done: 0 }, 'Zuhur': { obl: 0, done: 0 }, 'Asar': { obl: 0, done: 0 }, 'Magrib': { obl: 0, done: 0 } };
+        let totalObl = 0, totalDone = 0;
+        for (let d = 1; d <= maxDayToCount; d++) {
+          const dateStr = `${mInfo.key}-${String(d).padStart(2, '0')}`;
+          categories.forEach(cat => {
+            if (isClassObligatory(dateStr, cat, cls)) {
+              catStats[cat].obl += 1;
+              globalCatTotals[cat].obl += 1;
+              totalObl += 1;
+              grandObl += 1;
+              if (doneLookup[`${dateStr}|${cat}|${cls.code}`]) {
+                catStats[cat].done += 1;
+                globalCatTotals[cat].done += 1;
+                totalDone += 1;
+                grandDone += 1;
+              }
+            }
+          });
+        }
+        const calcPct = (done, obl) => (obl === 0 ? 0 : Math.round((done / obl) * 1000) / 10);
+        const classNotes = notesByClass[cls.code] || [];
+        return {
+          code: cls.code, name: cls.name, wali: cls.wali, grade: cls.grade,
+          dkPct: calcPct(catStats['Daily Kebaikan'].done, catStats['Daily Kebaikan'].obl),
+          zuPct: calcPct(catStats['Zuhur'].done, catStats['Zuhur'].obl),
+          asPct: calcPct(catStats['Asar'].done, catStats['Asar'].obl),
+          maPct: calcPct(catStats['Magrib'].done, catStats['Magrib'].obl),
+          obligatory: totalObl, fulfilled: totalDone, missing: Math.max(0, totalObl - totalDone),
+          totalPct: calcPct(totalDone, totalObl),
+          specialTimeNotes: classNotes,
+          specialTimeNoteSummary: classNotes.length > 0 ? classNotes.join(' | ') : '-'
+        };
+      });
+      rows.sort((a, b) => b.totalPct - a.totalPct || b.fulfilled - a.fulfilled);
+      const calcPct = (done, obl) => (obl === 0 ? 0 : Math.round((done / obl) * 1000) / 10);
+      return {
+        monthInfo: mInfo,
+        daysCounted: maxDayToCount,
+        rows,
+        summary: {
+          overallPct: calcPct(grandDone, grandObl),
+          totalObl: grandObl,
+          totalFulfilled: grandDone,
+          totalMissing: Math.max(0, grandObl - grandDone),
+          byCategory: {
+            'Daily Kebaikan': { ...globalCatTotals['Daily Kebaikan'], pct: calcPct(globalCatTotals['Daily Kebaikan'].done, globalCatTotals['Daily Kebaikan'].obl) },
+            'Zuhur': { ...globalCatTotals['Zuhur'], pct: calcPct(globalCatTotals['Zuhur'].done, globalCatTotals['Zuhur'].obl) },
+            'Asar': { ...globalCatTotals['Asar'], pct: calcPct(globalCatTotals['Asar'].done, globalCatTotals['Asar'].obl) },
+            'Magrib': { ...globalCatTotals['Magrib'], pct: calcPct(globalCatTotals['Magrib'].done, globalCatTotals['Magrib'].obl) }
+          }
+        }
+      };
+    }
+
+    function renderHome() {
+      const s = state.schedules;
+      const wita = getActiveWitaTime();
+      const dkRule = findSpecialTimeRule(wita.dateStr, 'Daily Kebaikan');
+      const zuRule = findSpecialTimeRule(wita.dateStr, 'Zuhur');
+      const asRule = findSpecialTimeRule(wita.dateStr, 'Asar');
+      const maRule = findSpecialTimeRule(wita.dateStr, 'Magrib');
+
+      document.getElementById('homeSchedDK').textContent = `Jadwal: ${s['Daily Kebaikan'].start}–${s['Daily Kebaikan'].end} WITA • Senin–Jumat` + (dkRule ? ` • ${dkRule.label}` : '');
+      document.getElementById('homeSchedZuhur').textContent = `Jadwal: ${s['Zuhur'].start}–${s['Zuhur'].end} WITA • Sesuai Jenjang` + (zuRule ? ` • ${zuRule.label}` : '');
+      document.getElementById('homeSchedAsar').textContent = `Jadwal: ${s['Asar'].start}–${s['Asar'].end} WITA • Sesuai Jenjang` + (asRule ? ` • ${asRule.label}` : '');
+      document.getElementById('homeSchedMagrib').textContent = `Jadwal: ${s['Magrib'].start}–${s['Magrib'].end} WITA • Setiap Hari` + (maRule ? ` • ${maRule.label}` : '');
+
+      updateCategoryBadges(wita);
+      const homeMonthSelect = document.getElementById('homeMonthSelect');
+      const fallbackMonth = MONTHS_2027.some(m => m.key === wita.monthStr) ? wita.monthStr : '2027-01';
+      const recap = calculateMonthlyRecap((homeMonthSelect && homeMonthSelect.value) ? homeMonthSelect.value : fallbackMonth);
+
+      document.getElementById('homeOverallPctBadge').textContent = `${recap.summary.overallPct}% (${recap.summary.totalFulfilled}/${recap.summary.totalObl})`;
+      const cStats = recap.summary.byCategory;
+      document.getElementById('homeStatDK').textContent = `${cStats['Daily Kebaikan'].pct}%`;
+      document.getElementById('homeStatDKDetail').textContent = `${cStats['Daily Kebaikan'].done} / ${cStats['Daily Kebaikan'].obl} kewajiban`;
+      document.getElementById('homeStatZuhur').textContent = `${cStats['Zuhur'].pct}%`;
+      document.getElementById('homeStatZuhurDetail').textContent = `${cStats['Zuhur'].done} / ${cStats['Zuhur'].obl} kewajiban`;
+      document.getElementById('homeStatAsar').textContent = `${cStats['Asar'].pct}%`;
+      document.getElementById('homeStatAsarDetail').textContent = `${cStats['Asar'].done} / ${cStats['Asar'].obl} kewajiban`;
+      document.getElementById('homeStatMagrib').textContent = `${cStats['Magrib'].pct}%`;
+      document.getElementById('homeStatMagribDetail').textContent = `${cStats['Magrib'].done} / ${cStats['Magrib'].obl} kewajiban`;
+
+      document.getElementById('homeMonthBadge').textContent = recap.monthInfo.label;
+      document.getElementById('homeMonthSubtitle').textContent = `Periode terpisah ${recap.monthInfo.label} (dihitung s.d. tanggal ${recap.daysCounted}).`;
+
+      const perfectClasses = recap.rows.filter(r => r.obligatory > 0 && r.totalPct === 100);
+      document.getElementById('teladan100Container').innerHTML = perfectClasses.length === 0
+        ? `<div class="w-full text-xs sm:text-sm text-gray-500 bg-gray-50 border border-gray-200 rounded-2xl p-3.5">Belum ada wali kelas yang mencapai 100% pada ${recap.monthInfo.label}.</div>`
+        : perfectClasses.map(item => `<div class="inline-flex items-center gap-2 bg-orange-100 text-orange-900 border border-orange-300 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold shadow-xs"><span>&#11088;</span><span>${item.code} ${item.name} — ${item.wali} (100%)</span></div>`).join('');
+
+      document.getElementById('homeRecapCountBadge').textContent = `${recap.monthInfo.label} • 24 Kelas`;
+      document.getElementById('homeRecapTbody').innerHTML = recap.rows.map((r, idx) => `
+        <tr class="${r.totalPct === 100 && r.obligatory > 0 ? 'bg-orange-50/50' : 'hover:bg-gray-50'}">
+          <td class="p-2.5 font-extrabold text-green-900">#${idx + 1}</td>
+          <td class="p-2.5 font-bold">${r.code} ${r.name}</td>
+          <td class="p-2.5 text-gray-700">${r.wali}</td>
+          <td class="p-2.5 font-semibold">${r.dkPct}%</td>
+          <td class="p-2.5 font-semibold">${r.zuPct}%</td>
+          <td class="p-2.5 font-semibold">${r.asPct}%</td>
+          <td class="p-2.5 font-semibold">${r.maPct}%</td>
+          <td class="p-2.5 text-gray-700">${r.fulfilled}/${r.obligatory}</td>
+          <td class="p-2.5 font-extrabold text-green-950">${r.totalPct}%</td>
+        </tr>
+      `).join('');
+    }
+
+    function openReportForm(category) {
+      selectedCategory = category;
+      const wita = getActiveWitaTime();
+      const sched = state.schedules[category] || DEFAULT_SCHEDULES[category];
+      const badge = getCategoryReminderBadge(category, wita);
+      const specialRule = findSpecialTimeRule(wita.dateStr, category);
+      document.getElementById('formCategoryTitle').textContent = `Laporan ${category}`;
+      document.getElementById('formScheduleInfo').textContent = `Batas waktu: ${sched.start}–${sched.end} WITA • Status: ${badge.text}`;
+      document.getElementById('formLiveTimestamp').textContent = wita.fullTimestamp;
+      document.getElementById('formSpecialTimeNote').value = '';
+      document.getElementById('specialConditionHint').textContent = specialRule ? `Kondisi aktif: ${specialRule.label} (opsional)` : 'Diisi manual bila ada kondisi tertentu';
+      document.getElementById('formFeedback').innerHTML = '';
+      showView('viewForm');
+    }
+
+    async function handleReportSubmit(event) {
+      event.preventDefault();
+      const btn = document.getElementById('btnSubmitReport');
+      const code = document.getElementById('formClassSelect').value;
+      const status = document.getElementById('formStatusSelect').value;
+      const specialTimeNote = document.getElementById('formSpecialTimeNote').value.trim();
+      const wita = getActiveWitaTime();
+      const sched = state.schedules[selectedCategory] || DEFAULT_SCHEDULES[selectedCategory];
+      const feedback = document.getElementById('formFeedback');
+      const badge = getCategoryReminderBadge(selectedCategory, wita);
+
+      if (selectedCategory === 'Daily Kebaikan' && badge.text === 'Hari Libur') {
+        feedback.innerHTML = `<div class="p-4 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 text-xs sm:text-sm font-semibold">Pengiriman <strong>Daily Kebaikan</strong> ditolak karena tanggal <strong>${wita.dateStr}</strong> adalah <strong>Hari Libur</strong>.</div>`;
+        return;
+      }
+      if (wita.hm < sched.start || wita.hm > sched.end) {
+        feedback.innerHTML = `<div class="p-4 rounded-2xl bg-red-50 border border-red-200 text-red-800 text-xs sm:text-sm font-semibold">Pengiriman ditolak (<strong>${badge.text}</strong>). Jadwal <strong>${selectedCategory}</strong>: <strong>${sched.start}–${sched.end} WITA</strong>.</div>`;
+        return;
+      }
+      if (state.reports.some(r => r.date === wita.dateStr && r.category === selectedCategory && r.code === code)) {
+        feedback.innerHTML = `<div class="p-4 rounded-2xl bg-red-50 border border-red-200 text-red-800 text-xs sm:text-sm font-semibold">Laporan ganda ditolak. Kelas <strong>${code}</strong> sudah melapor <strong>${selectedCategory}</strong> hari ini.</div>`;
+        return;
+      }
+
+      const cls = CLASSES_24.find(c => c.code === code);
+      const record = {
+        id: `RPT-${Date.now()}`, date: wita.dateStr, month: wita.monthStr,
+        timestampWita: wita.fullTimestamp, category: selectedCategory,
+        code: cls.code, className: cls.name, wali: cls.wali, status, specialTimeNote
+      };
+
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan Laporan...';
+      state.reports.push(record);
+      saveAppState();
+
+      let sentToSheet = false;
+      if (state.gasUrl) {
+        try {
+          await fetch(state.gasUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'submitReport', ...record })
+          });
+          sentToSheet = true;
+        } catch (err) {}
+      }
+
+      btn.disabled = false;
+      btn.textContent = 'Kirim / Simpan Laporan';
+      feedback.innerHTML = `<div class="p-4 rounded-2xl bg-green-50 border border-green-300 text-green-950 text-xs sm:text-sm font-semibold">Alhamdulillah, laporan <strong>${selectedCategory}</strong> kelas <strong>${cls.code} ${cls.name}</strong> berhasil disimpan pada <strong>${wita.fullTimestamp}</strong>${sentToSheet ? ' dan dikirim ke spreadsheet.' : ' (tersimpan lokal).'}</div>`;
+      document.getElementById('formSpecialTimeNote').value = '';
+      renderHome();
+    }
+
+    function handleAdminLogin(event) {
+      event.preventDefault();
+      const input = document.getElementById('adminPinInput');
+      if (input.value.trim() !== ADMIN_PIN) {
+        input.value = '';
+        document.getElementById('adminLoginFeedback').innerHTML = `<div class="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs sm:text-sm font-semibold">PIN tidak valid.</div>`;
+        return;
+      }
+      input.value = '';
+      isAdminAuthenticated = true;
+      document.getElementById('adminLoginFeedback').innerHTML = '';
+      const monthSelect = document.getElementById('adminMonthSelect');
+      const wita = getActiveWitaTime();
+      const defaultMonthKey = MONTHS_2027.some(m => m.key === wita.monthStr) ? wita.monthStr : '2027-01';
+      monthSelect.innerHTML = MONTHS_2027.map(m => `<option value="${m.key}" ${m.key === defaultMonthKey ? 'selected' : ''}>${m.label}</option>`).join('');
+      document.getElementById('gasEndpointInput').value = state.gasUrl || '';
+      document.getElementById('simDateInput').value = state.simulation.date || '2027-01-04';
+      document.getElementById('simTimeInput').value = state.simulation.time || '09:00';
+      buildAdminScheduleInputs();
+      switchAdminTab('rekap');
+      showView('viewAdminDashboard');
+      renderAdmin();
+    }
+
+    function logoutAdmin() { isAdminAuthenticated = false; showView('viewHome'); }
+
+    function switchAdminTab(tabName) {
+      if (!isAdminAuthenticated) return;
+      ['rekap', 'belum', 'jadwal', 'koreksi', 'spreadsheet'].forEach(t => {
+        const cap = t.charAt(0).toUpperCase() + t.slice(1);
+        document.getElementById(`adminTab${cap}`).classList.toggle('hidden', t !== tabName);
+        document.getElementById(`tabBtn${cap}`).className = t === tabName
+          ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-green-800 text-white'
+          : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gray-100 text-gray-700 hover:bg-gray-200';
+      });
+      if (tabName === 'rekap') renderAdmin();
+      if (tabName === 'belum') renderMissingTodayTab();
+      if (tabName === 'jadwal') renderHolidaysAndExceptions();
+      if (tabName === 'koreksi') renderHistoryTable();
+    }
+
+    function renderAdmin() {
+      if (!isAdminAuthenticated) return;
+      const monthKey = document.getElementById('adminMonthSelect').value || '2027-01';
+      const recap = calculateMonthlyRecap(monthKey);
+      latestExportData = recap.rows;
+      document.getElementById('adminRekapSummary').textContent = `Rekapitulasi ${recap.monthInfo.label} • Hari dihitung: ${recap.daysCounted} hari • Persentase keseluruhan: ${recap.summary.overallPct}%`;
+
+      const hundredRows = recap.rows.filter(r => r.obligatory > 0 && r.totalPct === 100);
+      const noteEntries = state.reports.filter(r => r.month === monthKey && r.specialTimeNote && String(r.specialTimeNote).trim());
+
+      document.getElementById('adminSummaryTotalPct').textContent = `${recap.summary.overallPct}%`;
+      document.getElementById('adminSummaryFulfilled').textContent = `${recap.summary.totalFulfilled} / ${recap.summary.totalObl} terpenuhi`;
+      document.getElementById('adminSummaryHundredCount').textContent = `${hundredRows.length} Kelas`;
+      document.getElementById('adminSummaryMissingCount').textContent = `${recap.summary.totalMissing}`;
+      document.getElementById('adminSummaryNotesCount').textContent = `${noteEntries.length}`;
+
+      document.getElementById('adminHundredChips').innerHTML = hundredRows.length === 0
+        ? `<span class="text-xs text-orange-800">Belum ada kelas mencapai 100%.</span>`
+        : hundredRows.map(r => `<span class="bg-white text-orange-900 border border-orange-300 px-3 py-1 rounded-full text-xs font-bold">&#9733; ${r.code} ${r.name} (${r.wali})</span>`).join('');
+
+      document.getElementById('adminSpecialNoteCount').textContent = `${noteEntries.length} Catatan`;
+      document.getElementById('adminSpecialNotesList').innerHTML = noteEntries.length === 0
+        ? `<div class="text-gray-500">Belum ada catatan waktu khusus.</div>`
+        : noteEntries.map(n => `<div class="flex flex-wrap items-center justify-between gap-2 bg-white border border-amber-200 px-3 py-2 rounded-xl"><span><strong>${n.date}</strong> • <strong>${n.code} ${n.className}</strong> (${n.category}): <span class="text-amber-900 font-semibold">${n.specialTimeNote}</span></span><span class="text-[11px] font-mono text-gray-500">${n.timestampWita}</span></div>`).join('');
+
+      document.getElementById('adminRekapTbody').innerHTML = recap.rows.map((r, idx) => `
+        <tr class="${r.totalPct === 100 && r.obligatory > 0 ? 'bg-orange-50/50' : 'hover:bg-gray-50'}">
+          <td class="p-2.5 font-extrabold text-green-900">#${idx + 1}</td>
+          <td class="p-2.5 font-bold">${r.code} ${r.name}</td>
+          <td class="p-2.5 text-gray-700">${r.wali}</td>
+          <td class="p-2.5 font-semibold">${r.dkPct}%</td>
+          <td class="p-2.5 font-semibold">${r.zuPct}%</td>
+          <td class="p-2.5 font-semibold">${r.asPct}%</td>
+          <td class="p-2.5 font-semibold">${r.maPct}%</td>
+          <td class="p-2.5">${r.obligatory}</td>
+          <td class="p-2.5 text-green-800 font-bold">${r.fulfilled}</td>
+          <td class="p-2.5 text-red-700 font-bold">${r.missing}</td>
+          <td class="p-2.5 font-extrabold text-green-950">${r.totalPct}%</td>
+          <td class="p-2.5 text-amber-900 font-medium">${r.specialTimeNoteSummary}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderMissingTodayTab() {
+      const wita = getActiveWitaTime();
+      const categories = ['Daily Kebaikan', 'Zuhur', 'Asar', 'Magrib'];
+      document.getElementById('belumTodaySubtitle').textContent = `Kewajiban belum dilaporkan tanggal ${wita.dateStr} (WITA):`;
+      const items = [];
+      CLASSES_24.forEach(cls => {
+        const missingCats = categories.filter(cat =>
+          isClassObligatory(wita.dateStr, cat, cls) &&
+          !state.reports.some(r => r.date === wita.dateStr && r.category === cat && r.code === cls.code && isReportFulfilled(r.status))
+        );
+        if (missingCats.length > 0) items.push({ cls, missingCats });
+      });
+      document.getElementById('belumTodayList').innerHTML = items.length === 0
+        ? `<div class="col-span-full p-4 rounded-2xl bg-green-50 border border-green-200 text-green-900 text-xs sm:text-sm font-bold">Seluruh kewajiban hari ini sudah terpenuhi!</div>`
+        : items.map(it => `<div class="p-3.5 rounded-2xl border border-red-200 bg-red-50/50"><div class="font-extrabold text-xs sm:text-sm text-gray-900">${it.cls.code} ${it.cls.name} — ${it.cls.wali}</div><div class="text-xs text-red-700 font-semibold mt-1">Belum: ${it.missingCats.join(', ')}</div></div>`).join('');
+    }
+
+    function buildAdminScheduleInputs() {
+      document.getElementById('adminScheduleGrid').innerHTML = Object.keys(state.schedules).map(cat => `
+        <div class="p-3 rounded-2xl border border-gray-200 bg-gray-50/60">
+          <div class="text-xs font-extrabold text-green-900 mb-2">${cat}</div>
+          <div class="grid grid-cols-2 gap-2">
+            <div><label class="block text-[11px] font-semibold text-gray-600 mb-1">Mulai</label><input type="time" data-sched-cat="${cat}" data-sched-field="start" value="${state.schedules[cat].start}" class="w-full rounded-lg border border-gray-300 p-1.5 text-xs bg-white"></div>
+            <div><label class="block text-[11px] font-semibold text-gray-600 mb-1">Selesai</label><input type="time" data-sched-cat="${cat}" data-sched-field="end" value="${state.schedules[cat].end}" class="w-full rounded-lg border border-gray-300 p-1.5 text-xs bg-white"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function saveAdminSchedules() {
+      document.querySelectorAll('#adminScheduleGrid input').forEach(inp => {
+        const cat = inp.getAttribute('data-sched-cat');
+        const field = inp.getAttribute('data-sched-field');
+        if (inp.value && state.schedules[cat]) state.schedules[cat][field] = inp.value;
+      });
+      saveAppState(); renderHome(); updateClockUI();
+      document.getElementById('adminScheduleMsg').innerHTML = `<div class="p-2.5 rounded-xl bg-green-50 border border-green-200 text-green-800 text-xs font-bold">Jadwal berhasil disimpan (lokal).</div>`;
+    }
+
+    function addSpecialTimeRule() {
+      const date = document.getElementById('specialTimeDateInput').value;
+      const category = document.getElementById('specialTimeCategoryInput').value;
+      const label = document.getElementById('specialTimeLabelInput').value.trim();
+      if (!date || !label) return;
+      state.specialTimeRules.push({ date, category, label });
+      saveAppState(); document.getElementById('specialTimeDateInput').value = ''; document.getElementById('specialTimeLabelInput').value = '';
+      renderHolidaysAndExceptions(); renderHome(); updateClockUI();
+    }
+    function removeSpecialTimeRule(i) { state.specialTimeRules.splice(i, 1); saveAppState(); renderHolidaysAndExceptions(); renderHome(); updateClockUI(); }
+    function addAdminHoliday() {
+      const date = document.getElementById('holidayDateInput').value;
+      const desc = document.getElementById('holidayDescInput').value.trim() || 'Libur Sekolah';
+      if (!date) return;
+      state.holidays.push({ date, desc });
+      saveAppState(); document.getElementById('holidayDateInput').value = ''; document.getElementById('holidayDescInput').value = '';
+      renderHolidaysAndExceptions(); renderAdmin(); updateClockUI();
+    }
+    function removeHoliday(i) { state.holidays.splice(i, 1); saveAppState(); renderHolidaysAndExceptions(); renderAdmin(); updateClockUI(); }
+    function addAdminException() {
+      const date = document.getElementById('excDateInput').value;
+      const category = document.getElementById('excCategoryInput').value;
+      const target = document.getElementById('excTargetInput').value;
+      const obligatory = document.getElementById('excObligatoryInput').value;
+      if (!date) return;
+      state.exceptions.push({ date, category, target, obligatory });
+      saveAppState(); renderHolidaysAndExceptions(); renderAdmin();
+    }
+    function removeException(i) { state.exceptions.splice(i, 1); saveAppState(); renderHolidaysAndExceptions(); renderAdmin(); }
+
+    function renderHolidaysAndExceptions() {
+      document.getElementById('adminSpecialRuleList').innerHTML = state.specialTimeRules.length === 0
+        ? `<div class="text-gray-400">Belum ada pengaturan waktu khusus.</div>`
+        : state.specialTimeRules.map((r, i) => `<div class="flex items-center justify-between bg-amber-50 border border-amber-200 px-3 py-2 rounded-xl"><span><strong>${r.date}</strong> • ${r.category} • <strong>${r.label}</strong></span><button type="button" onclick="removeSpecialTimeRule(${i})" class="text-red-600 font-bold">Hapus</button></div>`).join('');
+      document.getElementById('adminHolidayList').innerHTML = state.holidays.length === 0
+        ? `<div class="text-gray-400">Belum ada hari libur tambahan.</div>`
+        : state.holidays.map((h, i) => `<div class="flex items-center justify-between bg-gray-50 border border-gray-200 px-3 py-2 rounded-xl"><span><strong>${h.date}</strong> — ${h.desc}</span><button type="button" onclick="removeHoliday(${i})" class="text-red-600 font-bold">Hapus</button></div>`).join('');
+      document.getElementById('adminExceptionList').innerHTML = state.exceptions.length === 0
+        ? `<div class="text-gray-400">Belum ada aturan pengecualian.</div>`
+        : state.exceptions.map((ex, i) => `<div class="flex items-center justify-between bg-gray-50 border border-gray-200 px-3 py-2 rounded-xl"><span><strong>${ex.date}</strong> • ${ex.category} • ${ex.target} • ${ex.obligatory === 'YES' ? 'Wajib' : 'Tidak Wajib'}</span><button type="button" onclick="removeException(${i})" class="text-red-600 font-bold">Hapus</button></div>`).join('');
+    }
+
+    function saveAdminCorrection() {
+      const date = document.getElementById('korDateInput').value;
+      const category = document.getElementById('korCategoryInput').value;
+      const code = document.getElementById('korClassInput').value;
+      const action = document.getElementById('korActionInput').value;
+      const specialTimeNote = document.getElementById('korSpecialNoteInput').value.trim();
+      const msgBox = document.getElementById('adminCorrectionMsg');
+      if (!date) { msgBox.innerHTML = `<div class="p-2.5 rounded-xl bg-red-50 text-red-700 text-xs font-bold">Pilih tanggal terlebih dahulu.</div>`; return; }
+
+      state.reports = state.reports.filter(r => !(r.date === date && r.category === category && r.code === code));
+      if (action === 'Tersampaikan') {
+        const cls = CLASSES_24.find(c => c.code === code);
+        const wita = getActiveWitaTime();
+        const record = { id: `ADM-${Date.now()}`, date, month: date.slice(0, 7), timestampWita: `${wita.fullTimestamp} (Admin)`, category, code: cls.code, className: cls.name, wali: cls.wali, status: 'Tersampaikan', specialTimeNote };
+        state.reports.push(record);
+        if (state.gasUrl) {
+          fetch(state.gasUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'submitReport', ...record }) }).catch(() => {});
+        }
+      } else if (state.gasUrl) {
+        fetch(state.gasUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'deleteReport', date, category, code }) }).catch(() => {});
+      }
+      saveAppState(); document.getElementById('korSpecialNoteInput').value = '';
+      renderHistoryTable(); renderAdmin(); renderHome();
+      msgBox.innerHTML = `<div class="p-2.5 rounded-xl bg-green-50 border border-green-200 text-green-800 text-xs font-bold">Penyesuaian berhasil diterapkan.</div>`;
+    }
+
+    function deleteReportById(id) {
+      const target = state.reports.find(r => r.id === id);
+      state.reports = state.reports.filter(r => r.id !== id);
+      saveAppState();
+      if (state.gasUrl && target) {
+        fetch(state.gasUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'deleteReport', id: target.id, date: target.date, category: target.category, code: target.code }) }).catch(() => {});
+      }
+      renderHistoryTable(); renderAdmin(); renderHome();
+    }
+
+    function renderHistoryTable() {
+      const sorted = [...state.reports].reverse();
+      document.getElementById('adminHistoryTbody').innerHTML = sorted.length === 0
+        ? `<tr><td colspan="7" class="p-3 text-center text-gray-400">Belum ada data laporan tersimpan.</td></tr>`
+        : sorted.map(r => `<tr><td class="p-2 font-mono">${r.date}</td><td class="p-2 font-mono text-[11px]">${r.timestampWita}</td><td class="p-2 font-semibold">${r.category}</td><td class="p-2">${r.code} ${r.className}</td><td class="p-2 text-green-800 font-bold">${r.status}</td><td class="p-2 text-amber-900">${r.specialTimeNote || '-'}</td><td class="p-2"><button type="button" onclick="deleteReportById('${r.id}')" class="text-red-600 font-bold hover:underline">Hapus</button></td></tr>`).join('');
+    }
+
+    function saveGasEndpoint() {
+      const val = document.getElementById('gasEndpointInput').value.trim();
+      state.gasUrl = val || DEFAULT_GAS_URL;
+      saveAppState();
+      document.getElementById('gasEndpointMsg').innerHTML = `<div class="p-2.5 rounded-xl bg-green-50 border border-green-200 text-green-800 text-xs font-bold">URL Google Apps Script disimpan.</div>`;
+      syncFromServer(true);
+    }
+
+    function enableSimulation() {
+      const date = document.getElementById('simDateInput').value;
+      const time = document.getElementById('simTimeInput').value;
+      if (!date || !time) return;
+      state.simulation = { active: true, date, time };
+      saveAppState(); updateClockUI(); renderHome(); renderAdmin();
+      showGlobalMessage(`Simulasi waktu aktif: ${date} pukul ${time} WITA.`, 'info');
+    }
+
+    function disableSimulation() {
+      state.simulation.active = false;
+      saveAppState(); updateClockUI(); renderHome(); renderAdmin();
+      showGlobalMessage('Kembali ke waktu real-time WITA.', 'info');
+    }
+
+    function exportAdminCsv() {
+      if (!latestExportData.length) return;
+      const monthKey = document.getElementById('adminMonthSelect').value;
+      const headers = ['Peringkat', 'Kode', 'Kelas', 'Wali Kelas', 'Daily Kebaikan (%)', 'Zuhur (%)', 'Asar (%)', 'Magrib (%)', 'Wajib', 'Terpenuhi', 'Belum', 'Persentase (%)', 'Catatan Waktu Khusus'];
+      const lines = [headers.join(',')];
+      latestExportData.forEach((r, idx) => {
+        lines.push([idx + 1, `"${r.code}"`, `"${r.name}"`, `"${r.wali}"`, r.dkPct, r.zuPct, r.asPct, r.maPct, r.obligatory, r.fulfilled, r.missing, r.totalPct, `"${String(r.specialTimeNoteSummary || '-').replace(/"/g, '""')}"`].join(','));
+      });
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `Rekap_Mutabaah_${monthKey}.csv`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function initAppManifest() {
+      if (!window.location.protocol.startsWith('http')) return;
+      const iconSvg = encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#14532d"/><circle cx="96" cy="96" r="58" fill="#ea580c"/><text x="96" y="114" font-size="64" text-anchor="middle" fill="#fff" font-family="Arial">IA</text></svg>`);
+      const manifest = { name: 'Daily Report: Mutabaah Ibadah & Adab', short_name: 'Mutabaah IA', start_url: './', display: 'standalone', background_color: '#14532d', theme_color: '#14532d', icons: [{ src: `data:image/svg+xml,${iconSvg}`, sizes: '192x192', type: 'image/svg+xml' }] };
+      const link = document.createElement('link');
+      link.rel = 'manifest';
+      link.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' }));
+      document.head.appendChild(link);
+    }
+
+    function setSyncBadge(text, mode = 'idle') {
+      const badge = document.getElementById('syncStatusBadge');
+      if (!badge) return;
+      badge.textContent = text;
+      badge.className = mode === 'ok'
+        ? 'bg-emerald-400/25 text-emerald-100 text-[11px] px-2.5 py-0.5 rounded-full font-semibold'
+        : (mode === 'err' ? 'bg-red-500/30 text-red-100 text-[11px] px-2.5 py-0.5 rounded-full font-semibold' : 'bg-white/15 text-green-100 text-[11px] px-2.5 py-0.5 rounded-full font-semibold');
+    }
+
+    function parseDateString(val) {
+      if (!val) return '';
+      const s = String(val).trim();
+      const isoMatch = s.match(/^(\d{4}-\d{2}-\d{2})/);
+      if (isoMatch) return isoMatch[1];
+      const dmyMatch = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+      if (dmyMatch) {
+        return `${dmyMatch[3]}-${dmyMatch[2].padStart(2, '0')}-${dmyMatch[1].padStart(2, '0')}`;
+      }
+      return s.slice(0, 10);
+    }
+
+    function normalizeRemoteRecord(item) {
+      if (!item || typeof item !== 'object') return null;
+      const dateStr = parseDateString(item.date || item.tanggal || item.Date || item.Tanggal);
+      const rawCode = String(item.code || item.classCode || item.kelas || item.Kelas || '').trim();
+      const codeStr = rawCode.split(/\s+/)[0].toUpperCase();
+      const catStr = String(item.category || item.kategori || item.Category || item.Kategori || '').trim();
+      if (!dateStr || !codeStr || !catStr) return null;
+      const cls = CLASSES_24.find(c => c.code === codeStr);
+      return {
+        id: String(item.id || item.ID || `GAS-${dateStr}-${catStr}-${codeStr}`),
+        date: dateStr,
+        month: String(item.month || item.bulan || dateStr.slice(0, 7)).slice(0, 7),
+        timestampWita: String(item.timestampWita || item.timestamp || item.waktu || item.Timestamp || `${dateStr} 00:00:00 WITA`),
+        category: catStr,
+        code: cls ? cls.code : codeStr,
+        className: String(item.className || item.namaKelas || (cls ? cls.name : '')),
+        wali: String(item.wali || item.waliKelas || (cls ? cls.wali : '')),
+        status: String(item.status || item.Status || 'Tersampaikan'),
+        specialTimeNote: String(item.specialTimeNote || item.special_time_note || item.catatan || item.Catatan || '').trim()
+      };
+    }
+
+    function loadViaJsonp(url, timeoutMs = 8000) {
+      return new Promise((resolve, reject) => {
+        const cbName = `mutabaahGasCb_${Date.now()}_${Math.floor(Math.random() * 100000)}`;
+        const script = document.createElement('script');
+        const timer = setTimeout(() => {
+          cleanup();
+          reject(new Error('JSONP timeout'));
+        }, timeoutMs);
+
+        function cleanup() {
+          clearTimeout(timer);
+          if (script.parentNode) script.parentNode.removeChild(script);
+          try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+        }
+
+        window[cbName] = (data) => {
+          cleanup();
+          resolve(data);
+        };
+
+        script.onerror = () => {
+          cleanup();
+          reject(new Error('JSONP script error'));
+        };
+
+        const sep = url.includes('?') ? '&' : '?';
+        script.src = `${url}${sep}action=sync&callback=${encodeURIComponent(cbName)}&_t=${Date.now()}`;
+        document.body.appendChild(script);
+      });
+    }
+
+    function applyServerPayload(payload) {
+      if (!payload || typeof payload !== 'object') return;
+      if (payload.schedules && typeof payload.schedules === 'object') {
+        state.schedules = {
+          ...JSON.parse(JSON.stringify(DEFAULT_SCHEDULES)),
+          ...payload.schedules
+        };
+      }
+      if (Array.isArray(payload.holidays)) state.holidays = payload.holidays;
+      if (Array.isArray(payload.exceptions)) state.exceptions = payload.exceptions;
+      if (Array.isArray(payload.specialTimeRules)) state.specialTimeRules = payload.specialTimeRules;
+
+      const rawList = Array.isArray(payload.reports)
+        ? payload.reports
+        : (Array.isArray(payload.data) ? payload.data : (Array.isArray(payload.rows) ? payload.rows : null));
+
+      if (rawList) {
+        const merged = new Map();
+        state.reports.forEach(r => merged.set(`${r.date}|${r.category}|${r.code}`, r));
+        rawList.forEach(item => {
+          const n = normalizeRemoteRecord(item);
+          if (n) merged.set(`${n.date}|${n.category}|${n.code}`, n);
+        });
+        state.reports = Array.from(merged.values());
+      }
+    }
+
+    async function syncFromServer(showNotice = false) {
+      const endpoint = (state.gasUrl || DEFAULT_GAS_URL).trim();
+      if (!endpoint) { setSyncBadge('Sinkron: Lokal', 'idle'); return; }
+      setSyncBadge('Sinkron: Memuat...', 'idle');
+      const spin = document.getElementById('syncSpinner');
+      if (spin) spin.classList.add('animate-spin', 'inline-block');
+
+      try {
+        let payload = null;
+        try {
+          const sep = endpoint.includes('?') ? '&' : '?';
+          const res = await fetch(`${endpoint}${sep}action=sync&_t=${Date.now()}`, { method: 'GET', mode: 'cors' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          payload = await res.json();
+        } catch (fetchErr) {
+          payload = await loadViaJsonp(endpoint);
+        }
+
+        applyServerPayload(payload);
+        saveAppState();
+        updateClockUI();
+        renderHome();
+        if (isAdminAuthenticated) {
+          buildAdminScheduleInputs();
+          renderHolidaysAndExceptions();
+          renderAdmin();
+        }
+        const wita = getActiveWitaTime();
+        setSyncBadge(`Sinkron: ${wita.hm} WITA`, 'ok');
+        if (showNotice) showGlobalMessage(`Data berhasil disinkronkan dari spreadsheet (${wita.hm} WITA).`, 'info');
+      } catch (err) {
+        setSyncBadge('Sinkron: Mode Lokal', 'err');
+        if (showNotice) showGlobalMessage('Gagal menarik data dari spreadsheet. Menggunakan data lokal.', 'error');
+      } finally {
+        if (spin) spin.classList.remove('animate-spin');
+      }
+    }
+
+    // Inisialisasi
+    initMonthAndClassDropdowns();
+    initAppManifest();
+    updateClockUI();
+    setInterval(updateClockUI, 1000);
+    renderHome();
+    syncFromServer(false);
+  </script>
+</body>
+</html>
